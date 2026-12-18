@@ -147,7 +147,8 @@ const T = {
     ft_legal_h: "Informazioni",
     ft_privacy: "Privacy & Cookie Policy",
     ft_portale: "Portale operatori",
-    ft_gioco_link: "Gioca a «Il Piatto Sano»"
+    ft_gioco_link: "Gioca a «Il Piatto Sano»",
+    ft_copy: "© 2025–2026 Patrick Orlando e Serafina Cardaci — Un progetto di <a href='https://www.daop.it' target='_blank' rel='noopener'>DAOP APS</a> · C.F. 92039380065"
   },
 
   es: {
@@ -287,7 +288,8 @@ const T = {
     ft_legal_h: "Información",
     ft_privacy: "Privacidad & Cookies",
     ft_portale: "Portal operadores",
-    ft_gioco_link: "Juega a «Il Piatto Sano»"
+    ft_gioco_link: "Juega a «Il Piatto Sano»",
+    ft_copy: "© 2025–2026 Patrick Orlando y Serafina Cardaci — Un proyecto de <a href='https://www.daop.it' target='_blank' rel='noopener'>DAOP APS</a> · C.F. 92039380065"
   },
 
   en: {
@@ -427,7 +429,8 @@ const T = {
     ft_legal_h: "Information",
     ft_privacy: "Privacy & Cookie Policy",
     ft_portale: "Operators' portal",
-    ft_gioco_link: "Play «Il Piatto Sano»"
+    ft_gioco_link: "Play «Il Piatto Sano»",
+    ft_copy: "© 2025–2026 Patrick Orlando and Serafina Cardaci — A project of <a href='https://www.daop.it' target='_blank' rel='noopener'>DAOP APS</a> · Tax code 92039380065"
   }
 };
 
