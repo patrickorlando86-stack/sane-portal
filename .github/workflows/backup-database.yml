@@ -65,7 +65,9 @@ jobs:
 
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          # Versione fissa: con "latest" un cambio della CLI rompeva il backup
+          # senza preavviso (dalla 3.4 init non crea più config.toml).
+          version: 3.7.0
 
       - name: Esporta ruoli, struttura e dati
         run: |
@@ -91,6 +93,11 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/prova" && cd "$RUNNER_TEMP/prova"
           supabase init < /dev/null
+          # Dalla CLI 3.4 init crea config.jsonc: lo riportiamo in TOML per il sed
+          if [ ! -f supabase/config.toml ]; then
+            supabase config convert --to toml
+          fi
+          grep -q '^major_version' supabase/config.toml
           sed -i "s/^major_version = .*/major_version = $PG_MAJOR/" supabase/config.toml
           # Servono solo il database e i servizi che creano le tabelle auth/storage
           supabase start -x realtime,imgproxy,studio,edge-runtime,logflare,vector,mailpit,postgres-meta,supavisor
