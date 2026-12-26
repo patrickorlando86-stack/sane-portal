@@ -8,7 +8,7 @@ In ordine di importanza:
 | 1 | Eseguire i file SQL (fatto il 2026-10-26) | Supabase → SQL Editor | 4 |
 | 2 | Attivare il Customer Portal | Stripe → Settings → Billing | 3 |
 | 3 | Verificare il dominio e impostare `EMAIL_FROM` | Resend + Supabase | 1 |
-| 4 | Secret del backup | GitHub → Settings → Secrets | 5 |
+| 4 | Secret del backup (solo se si riattiva: fermo dal 2026-12-26) | GitHub → Settings → Secrets | 5 |
 | 5 | `db/notifiche-protette.sql` + `NOTIFY_SECRET` | Supabase | 2 |
 
 Le funzioni si ridistribuiscono da sole a ogni push su `main`
@@ -93,11 +93,22 @@ Ognuno si può rilanciare senza danni.
 
 ## 5. Backup del database
 
+> **Backup fermo dal 2026-12-26, per scelta.** Il workflow *Backup database* è
+> disattivato su GitHub: non parte più il lunedì e non si può lanciare a mano.
+> L'ultimo backup è del 2026-12-21 e GitHub lo cancella il 2027-03-21: per
+> tenerlo va scaricato prima (Actions → *Backup database* → giro del 21/12 →
+> Artifacts).
+>
+> **Per riattivarlo**: GitHub → Actions → *Backup database* → **Enable workflow**.
+
+Il resto della sezione vale quando il backup è attivo; il **ripristino** in
+fondo vale anche ora, per i backup già salvati.
+
 Ogni lunedì `.github/workflows/backup-database.yml` salva ruoli, struttura e
 dati, **cifrati**, tra gli artifact di GitHub (tenuti 90 giorni). Il repo è
 pubblico: senza cifratura chiunque potrebbe scaricarli.
 
-**Attivazione** (GitHub → Settings → Secrets and variables → Actions → New):
+**Secret necessari** (GitHub → Settings → Secrets and variables → Actions → New):
 - `SUPABASE_DB_URL`: Supabase → **Connect** → *Session pooler* → copia l'URI e
   sostituisci `[YOUR-PASSWORD]` con la password del database (se non la ricordi:
   Project Settings → Database → Reset database password).
@@ -119,8 +130,8 @@ Resta una cosa che nessun controllo automatico può fare: la passphrase deve
 stare nel gestore password. GitHub la usa ma non la mostra più.
 
 GitHub sospende i workflow programmati dopo 60 giorni senza commit: il job
-*resta-attivo* lo riattiva da solo ogni lunedì. Se un giorno risultasse
-comunque sospeso, nella tab Actions c'è il pulsante per riattivarlo.
+*resta-attivo* evita la sospensione a ogni giro del lunedì. Non riaccende però
+un workflow disattivato a mano, come ora.
 
 **Ripristino** (serve un computer con `gpg` e `psql`):
 ```bash
